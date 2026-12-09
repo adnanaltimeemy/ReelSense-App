@@ -63,28 +63,6 @@ The weights live in `Engine/RecommendationEngine.swift`.
 
 Acclaimed films get a +0.03 bonus. With "Keep it gentle" on, films at intensity 4–5 get −0.25. Watched and thumbs-down films are excluded.
 
-## Project structure
-```
-ReelSense/
-  ReelSenseApp.swift                 App entry, injects AppModel
-  Models/      Taste.swift           Hobby, Lifestyle, Mood, Trait, TimeBudget
-               Movie.swift           Movie model (curated + live)
-               UserProfile.swift     UserProfile, PersistedState
-  Data/        MovieCatalog.swift    Curated catalogue with tags and trend snapshot
-  Engine/      RecommendationEngine.swift  Scoring, reasons, "more like this"
-  Models/      Streaming.swift       WatchProvider, WatchAvailability, StreamingService, regions
-  Services/    TrendService.swift    TMDB client and auto-tagging
-               WatchService.swift    TMDB search + watch providers (JustWatch data)
-               KeychainStore.swift   Token storage
-  Store/       AppModel.swift        @Observable state, persistence, trend refresh
-  Views/       RootView (tabs / sidebar), Onboarding, ForYou, Trending,
-               Discover, MovieDetail, Watchlist, Profile
-  Views/Components/  Theme, PosterView, Chips (FlowLayout), MovieCards,
-                     InterestTitles (section titles, summaries),
-                     WhereToWatch (film-page card, provider chips)
-  Assets.xcassets    AppIcon (default / dark / tinted), AccentColor
-```
-
 ## Data and privacy
 - All user data lives on the device, in `UserDefaults` (JSON-encoded `PersistedState`), plus the Keychain for the token. Decoding is tolerant: new fields fall back to defaults, so app updates never wipe a profile.
 - There are no accounts, analytics, ads or tracking. The only network calls go to TMDB, and only after the user adds a token. Film titles and IDs are sent; the user's profile and chosen services never are.
