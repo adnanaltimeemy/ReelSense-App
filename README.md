@@ -43,13 +43,6 @@ ReelSense then calls `GET /3/trending/movie/week` and `GET /3/movie/{id}` (for r
 
 Curated films that are trending keep their detailed tags but take the live rank. New trending films are tagged automatically from their TMDB genres and from keywords in their synopsis.
 
-## Where to watch (needs the TMDB token)
-- `Services/WatchService.swift` resolves each curated film to a TMDB id (`GET /3/search/movie` by title + year, cached in `PersistedState.tmdbIDs`) and fetches `GET /3/movie/{id}/watch/providers`.
-- Results for the chosen country (`profile.watchRegion`, defaulting to the device region) are split into Stream (subscription, free and ad-supported), Rent and Buy, and cached for 24 hours in `PersistedState.availability`.
-- Users pick their services in Profile (`StreamingService` in `Models/Streaming.swift`). Provider names are matched by keyword, so variants like "Netflix Standard with Ads" still count.
-- `AppModel.prefetchAvailability` checks many films at once, with at most 6 requests in flight. It powers For You → *Ready to stream* and Discover → *Only on my services*.
-- **Attribution:** TMDB requires watch-provider data to be credited to **JustWatch**. The film page shows "Availability data from JustWatch, via TMDB". Keep it.
-
 ## How a film is scored
 The weights live in `Engine/RecommendationEngine.swift`.
 
